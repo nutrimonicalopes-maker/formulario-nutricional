@@ -1,0 +1,176 @@
+
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Formulário Nutricional – Seção 3</title>
+  <style>
+    :root {
+      --brand: rgb(19,99,106);
+      --brand-dark: rgb(15,80,90);
+      --bg: #ffffff;
+      --text: #333333;
+      --muted: #6b7280;
+      --radius: 12px;
+    }
+    body {
+      margin: 0;
+      background: var(--brand);
+      font-family: system-ui, sans-serif;
+      color: #fff;
+    }
+    .container { max-width: 980px; margin: auto; padding: 0 16px; }
+    .card {
+      background: var(--bg); color: var(--text);
+      border-radius: var(--radius);
+      box-shadow: 0 12px 28px rgba(0,0,0,.25);
+      overflow: hidden;
+    }
+    .card-header {
+      background:#ffffff; padding: 24px 24px 8px; border-bottom: 1px solid #eef2f7;
+    }
+    .card-header h1 { margin:0; color: var(--brand); font-size: 24px; }
+    .card-header p { margin:6px 0 0; color: var(--muted); }
+    .card-body { padding: 24px; }
+    h2.section-title {
+      margin: 28px 0 12px; color: var(--brand); font-size: 20px;
+    }
+    .grid-2 { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+    .grid-1 { display: grid; gap: 16px; grid-template-columns: 1fr; }
+    .field { display: flex; flex-direction: column; gap: 8px; }
+    .field label { font-weight: 600; font-size: 0.95rem; }
+    input, select, textarea {
+      border: 1px solid #d1d5db; border-radius: 10px; padding: 12px 14px;
+      background: #fff; color: var(--text); font-size: 16px;
+    }
+    .checkboxes { display: flex; flex-wrap: wrap; gap: 10px 18px; }
+    .check {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 10px; background: #f9fafb;
+      border: 1px solid #e5e7eb; border-radius: 10px;
+    }
+    .divider { height: 1px; background: #eef2f7; margin: 20px 0; }
+    .actions {
+      display: flex; justify-content: space-between; align-items: center; margin-top: 8px;
+    }
+    button {
+      background: var(--brand); color: #fff; border: none;
+      border-radius: 10px; padding: 12px 18px; font-size: 16px; cursor: pointer;
+    }
+    .success {
+      display: none; margin-top: 16px; padding: 12px;
+      border: 1px solid #c7f9cc; color: #065f46;
+      background: #ecfdf5; border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="logo-container" style="text-align: center;">
+    <img src="https://i.imgur.com/06ZCzv2.jpeg" alt="Logo" style="max-height: 100px;">
+  </div>
+  <div class="container">
+    <div class="card">
+            <div class="card-body">
+        <form id="clinicoForm">
+          <h2 class="section-title">3. Dados Clínicos</h2>
+          <div class="field">
+            <label>Apresenta algum dos sintomas a seguir?</label>
+            <div class="checkboxes">
+              <label class="check"><input type="checkbox" name="sintomas" value="Vômito/Náusea"> Vômito / Náusea</label>
+              <label class="check"><input type="checkbox" name="sintomas" value="Azia"> Azia</label>
+              <label class="check"><input type="checkbox" name="sintomas" value="Refluxo"> Refluxo</label>
+              <label class="check"><input type="checkbox" name="sintomas" value="Diarreia"> Diarreia</label>
+              <label class="check"><input type="checkbox" name="sintomas" value="Intestino preso"> Intestino preso</label>
+              <label class="check"><input type="checkbox" name="sintomas" value="Indigestão"> Indigestão</label>
+              <label class="check"><input type="checkbox" name="sintomas" value="Unha/cabelo fracos"> Unha ou cabelo fracos</label>
+              <label class="check"><input type="checkbox" name="sintomas" value="Falta de memória/concentração"> Falta de memória/concentração</label>
+              <label class="check"><input type="checkbox" name="sintomas" value="Insônia"> Insônia</label>
+              <label class="check"><input type="checkbox" name="sintomas" value="Estresse"> Estresse</label>
+              <label class="check"><input type="checkbox" name="sintomas" value="Irritação"> Irritação</label>
+              <label class="check"><input type="checkbox" name="sintomas" value="Cansaço"> Cansaço</label>
+              <label class="check"><input type="checkbox" name="sintomas" value="Ansiedade"> Ansiedade</label>
+            </div>
+          </div>
+<br>
+          <div class="field">
+            <label>Realiza ou já realizou tratamento de</label>
+            <div class="checkboxes">
+              <label class="check"><input type="checkbox" name="tratamento" value="Pressão Alta"> Pressão Alta</label>
+              <label class="check"><input type="checkbox" name="tratamento" value="Diabetes"> Diabetes</label>
+              <label class="check"><input type="checkbox" name="tratamento" value="Colesterol"> Colesterol</label>
+              <label class="check"><input type="checkbox" name="tratamento" value="Câncer"> Câncer</label>
+            </div>
+<br>
+            <div class="field">
+              <label for="tratamento_outros">Outros</label>
+              <input id="tratamento_outros" name="tratamento_outros" type="text" />
+            </div>
+          </div>
+<br>
+          <div class="grid-1">
+            <div class="field">
+              <label for="medicacao">Faz uso de medicação contínua?</label>
+              <input id="medicacao" name="medicacao" type="text" />
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="peso">Peso (kg)</label>
+                <input id="peso" name="peso" type="number" step="0.1" min="0" placeholder="Ex.: 68.5" />
+              </div>
+              <div class="field">
+                <label for="altura">Altura (m)</label>
+                <input id="altura" name="altura" type="number" step="0.01" min="0" placeholder="Ex.: 1.65" />
+              </div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+          <div class="actions">
+            <button type="submit">Enviar</button>
+            <button type="button" onclick="window.location.href='historico_familiar_completo.html'">Próxima Seção</button>
+          </div>
+          <div id="successClinico" class="success">Dados clínicos enviados com sucesso. Pode seguir para a próxima etapa.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('clinicoForm');
+    const success = document.getElementById('successClinico');
+
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      const formData = new FormData(form);
+      const data = {};
+      formData.forEach((value, key) => {
+        if (data[key]) {
+          data[key] += ", " + value;
+        } else {
+          data[key] = value;
+        }
+      });
+
+      try {
+        form.reset();
+
+        await fetch("https://script.google.com/macros/s/AKfycbys3KORhtubqk20zvbT08KuoEX3SRXGu5wdWRwEkatxwDZWt9awnZUqdKpKps8S0hz9cA/exec", {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+
+        success.style.display = 'block';
+        setTimeout(() => { success.style.display = 'none'; }, 3000);
+      } catch (err) {
+        alert("Erro ao enviar. Tente novamente.");
+        console.error(err);
+      }
+    });
+  </script>
+</body>
+</html>

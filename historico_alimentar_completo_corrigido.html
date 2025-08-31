@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Formulário Nutricional – Seção 6</title>
+  <style>
+    :root {
+      --brand: rgb(19,99,106);
+      --brand-dark: rgb(15,80,90);
+      --bg: #ffffff;
+      --text: #333333;
+      --muted: #6b7280;
+      --radius: 12px;
+    }
+    body {
+      margin: 0;
+      background: var(--brand);
+      font-family: system-ui, sans-serif;
+      color: #fff;
+    }
+    .container { max-width: 980px; margin: auto; padding: 0 16px; }
+    .card {
+      background: var(--bg); color: var(--text);
+      border-radius: var(--radius);
+      box-shadow: 0 12px 28px rgba(0,0,0,.25);
+      overflow: hidden;
+    }
+    .card-body { padding: 24px; }
+    h2.section-title {
+      margin: 28px 0 12px; color: var(--brand); font-size: 20px;
+    }
+    .field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+    .checkboxes, .radios { display: flex; gap: 12px; flex-wrap: wrap; }
+    .radio {
+      display: flex; align-items: center; gap: 6px;
+      padding: 8px 12px; border: 1px solid #ccc; border-radius: 8px; background: #f9fafb;
+    }
+    select, input, textarea {
+      border: 1px solid #d1d5db; border-radius: 10px;
+      padding: 12px 14px; font-size: 16px; background: #fff; color: var(--text);
+    }
+    .divider { height: 1px; background: #eef2f7; margin: 20px 0; }
+    .actions {
+      display: flex; justify-content: flex-start; align-items: center; margin-top: 8px;
+    }
+    button {
+      background: var(--brand); color: #fff; border: none;
+      border-radius: 10px; padding: 12px 18px; font-size: 16px; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="logo-container" style="text-align: center;">
+    <img src="https://i.imgur.com/06ZCzv2.jpeg" alt="Logo" style="max-height: 100px;">
+  </div>
+  <div class="container">
+    <div class="card">
+      <div class="card-body">
+        <form id="historicoAlimentarForm">
+          <h2 class="section-title">6. Histórico Alimentar</h2>
+
+          <div class="field">
+            <label>Intolerância alimentar</label>
+            <div class="radios">
+              <label class="radio"><input type="radio" name="intolerancia" value="Sim" id="intolerancia_sim"> Sim</label>
+              <label class="radio"><input type="radio" name="intolerancia" value="Não" id="intolerancia_nao"> Não</label>
+            </div>
+            <div class="field" id="campo_qual_intolerancia" style="display: none;">
+              <label for="qual_intolerancia">Qual?</label>
+              <input type="text" name="qual_intolerancia" id="qual_intolerancia" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Quantas refeições faz por dia</label>
+            <div class="radios">
+              <label class="radio"><input type="radio" name="refeicoes_dia" value="1"> 1</label>
+              <label class="radio"><input type="radio" name="refeicoes_dia" value="2"> 2</label>
+              <label class="radio"><input type="radio" name="refeicoes_dia" value="3"> 3</label>
+              <label class="radio"><input type="radio" name="refeicoes_dia" value="4"> 4</label>
+              <label class="radio"><input type="radio" name="refeicoes_dia" value="5"> 5</label>
+              <label class="radio"><input type="radio" name="refeicoes_dia" value="+ de 5"> + de 5</label>
+            </div>
+          </div>
+
+          <div class="field"><label for="pula_refeicao">Pula alguma refeição? Qual?</label><input type="text" name="pula_refeicao" id="pula_refeicao" /></div>
+          <div class="field"><label for="consumo_agua">Qual consumo de água? (copos ou litros)</label><input type="text" name="consumo_agua" id="consumo_agua" /></div>
+
+          <div class="field"><label for="verduras">Verduras</label><select name="verduras" id="verduras"><option>Todos os dias</option><option>Razoável</option><option>Pouco</option><option>Raramente</option><option>Não Consumo</option></select></div>
+          <div class="field"><label for="frutas">Frutas</label><select name="frutas" id="frutas"><option>Todos os dias</option><option>Razoável</option><option>Pouco</option><option>Raramente</option><option>Não Consumo</option></select></div>
+          <div class="field"><label for="legumes">Legumes</label><select name="legumes" id="legumes"><option>Todos os dias</option><option>Razoável</option><option>Pouco</option><option>Raramente</option><option>Não Consumo</option></select></div>
+          <div class="field"><label for="embutidos">Embutidos</label><select name="embutidos" id="embutidos"><option>Todos os dias</option><option>Razoável</option><option>Pouco</option><option>Raramente</option><option>Não Consumo</option></select></div>
+          <div class="field"><label for="fastfood">Fast food</label><select name="fastfood" id="fastfood"><option>Todos os dias</option><option>Razoável</option><option>Pouco</option><option>Raramente</option><option>Não Consumo</option></select></div>
+          <div class="field"><label for="bebida_alcoolica">Bebida alcoólica</label><select name="bebida_alcoolica" id="bebida_alcoolica"><option>Todos os dias</option><option>Razoável</option><option>Pouco</option><option>Raramente</option><option>Não Consumo</option></select></div>
+          <div class="field"><label for="refrigerantes">Refrigerante / Sucos artificiais</label><select name="refrigerantes" id="refrigerantes"><option>Todos os dias</option><option>Razoável</option><option>Pouco</option><option>Raramente</option><option>Não Consumo</option></select></div>
+
+          <div class="divider"></div>
+          <div class="actions">
+            <button type="submit">Enviar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const intoleranciaSim = document.getElementById("intolerancia_sim");
+    const intoleranciaNao = document.getElementById("intolerancia_nao");
+    const campoQual = document.getElementById("campo_qual_intolerancia");
+
+    [intoleranciaSim, intoleranciaNao].forEach(el => {
+      el.addEventListener("change", () => {
+        campoQual.style.display = intoleranciaSim.checked ? "block" : "none";
+      });
+    });
+
+    const form = document.getElementById('historicoAlimentarForm');
+    const submitButton = form.querySelector("button[type='submit']");
+
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      submitButton.disabled = true;
+      submitButton.innerText = "Enviando...";
+
+      const formData = new FormData(form);
+      const data = {};
+      formData.forEach((value, key) => {
+        if (data[key]) {
+          data[key] += ", " + value;
+        } else {
+          data[key] = value;
+        }
+      });
+
+      try {
+        await fetch("https://script.google.com/macros/s/AKfycbw8usvzLMi03GAy4iqIJh5j9LGjsMVMGI_j9MMbDrYdWgKC7s0zNgdXKRGwBZ1ioLpllw/exec", {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+
+        // Redirecionar para a página final após envio
+        window.location.href = "final.html";
+
+      } catch (err) {
+        alert("Erro ao enviar. Tente novamente.");
+        console.error(err);
+        submitButton.disabled = false;
+        submitButton.innerText = "Enviar";
+      }
+    });
+  </script>
+</body>
+</html>

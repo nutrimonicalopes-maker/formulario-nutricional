@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Formulário Nutricional – Seção 5</title>
+  <style>
+    :root {
+      --brand: rgb(19,99,106);
+      --brand-dark: rgb(15,80,90);
+      --bg: #ffffff;
+      --text: #333333;
+      --muted: #6b7280;
+      --radius: 12px;
+    }
+    body {
+      margin: 0;
+      background: var(--brand);
+      font-family: system-ui, sans-serif;
+      color: #fff;
+    }
+    .container { max-width: 980px; margin: auto; padding: 0 16px; }
+    .card {
+      background: var(--bg); color: var(--text);
+      border-radius: var(--radius);
+      box-shadow: 0 12px 28px rgba(0,0,0,.25);
+      overflow: hidden;
+    }
+    .card-header {
+      background:#ffffff; padding: 24px 24px 8px; border-bottom: 1px solid #eef2f7;
+    }
+    .card-header h1 { margin:0; color: var(--brand); font-size: 24px; }
+    .card-header p { margin:6px 0 0; color: var(--muted); }
+    .card-body { padding: 24px; }
+    h2.section-title {
+      margin: 28px 0 12px; color: var(--brand); font-size: 20px;
+    }
+    .field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+    .checkboxes { display: flex; flex-wrap: wrap; gap: 10px 18px; }
+    .check {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 10px; background: #f9fafb;
+      border: 1px solid #e5e7eb; border-radius: 10px;
+    }
+    input, select {
+      border: 1px solid #d1d5db; border-radius: 10px;
+      padding: 12px 14px; background: #fff; color: var(--text); font-size: 16px;
+    }
+    .divider { height: 1px; background: #eef2f7; margin: 20px 0; }
+    .actions {
+      display: flex; justify-content: space-between; align-items: center; margin-top: 8px;
+    }
+    button {
+      background: var(--brand); color: #fff; border: none;
+      border-radius: 10px; padding: 12px 18px; font-size: 16px; cursor: pointer;
+    }
+    .success {
+      display: none; margin-top: 16px; padding: 12px;
+      border: 1px solid #c7f9cc; color: #065f46;
+      background: #ecfdf5; border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="logo-container" style="text-align: center;">
+    <img src="https://i.imgur.com/06ZCzv2.jpeg" alt="Logo" style="max-height: 100px;">
+  </div>
+  <div class="container">
+    <div class="card">
+      <div class="card-body">
+        <form id="atividadeForm">
+          <h2 class="section-title">5. Atividade Física</h2>
+
+          <div class="field">
+            <label for="atividade">Você realiza atividade física?</label>
+            <select id="atividade" name="atividade" required>
+              <option value="">Selecione</option>
+              <option value="Sim">Sim</option>
+              <option value="Não">Não</option>
+            </select>
+          </div>
+
+          <div class="field" id="detalhesAtividadeField" style="display: none;">
+            <label for="atividade_detalhes">Qual atividade e quantas vezes na semana?</label>
+            <input type="text" name="atividade_detalhes" id="atividade_detalhes" placeholder="Ex: Caminhada, 3x por semana">
+          </div>
+
+          <div class="field">
+            <label for="nivel_atividade_diaria">No meu dia a dia eu sou:</label>
+            <select id="nivel_atividade_diaria" name="nivel_atividade_diaria" required>
+              <option value="">Selecione</option>
+              <option value="Pouco ativo">Pouco ativo: maior tempo sentado</option>
+              <option value="Moderado">Moderado: limpa casa, caminha até mercado, trabalho</option>
+              <option value="Ativo">Ativo: passa o dia caminhando</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Como você se desloca no dia a dia?</label>
+            <div class="checkboxes">
+              <label class="check"><input type="checkbox" name="deslocamento" value="A pé"> A pé</label>
+              <label class="check"><input type="checkbox" name="deslocamento" value="Bicicleta"> Bicicleta</label>
+              <label class="check"><input type="checkbox" name="deslocamento" value="Ônibus"> Ônibus</label>
+              <label class="check"><input type="checkbox" name="deslocamento" value="Carro"> Carro</label>
+              <label class="check"><input type="checkbox" name="deslocamento" value="Moto"> Moto</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="outros_deslocamento">Outros meios de deslocamento</label>
+            <input type="text" name="outros_deslocamento" id="outros_deslocamento" placeholder="Ex: Patinete elétrico">
+          </div>
+
+          <div class="divider"></div>
+          <div class="actions">
+            <button type="submit">Enviar</button>
+            <button type="button" onclick="window.location.href='historico_alimentar_completo_corrigido.html'">Próxima Seção</button>
+          </div>
+          <div id="successAtividade" class="success">Dados enviados com sucesso. Pode seguir para a próxima etapa.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const atividadeSelect = document.getElementById("atividade");
+    const detalhesField = document.getElementById("detalhesAtividadeField");
+    const form = document.getElementById("atividadeForm");
+    const success = document.getElementById("successAtividade");
+    const submitButton = form.querySelector("button[type='submit']");
+
+    atividadeSelect.addEventListener("change", () => {
+      detalhesField.style.display = atividadeSelect.value === "Sim" ? "block" : "none";
+    });
+
+    form.addEventListener("submit", async function(e) {
+      e.preventDefault();
+
+      submitButton.disabled = true;
+      submitButton.innerText = "Enviando...";
+
+      const formData = new FormData(form);
+      const data = {};
+      formData.forEach((value, key) => {
+        if (data[key]) {
+          data[key] += ", " + value;
+        } else {
+          data[key] = value;
+        }
+      });
+
+      try {
+        await fetch("https://script.google.com/macros/s/AKfycbxp12oLZib9TlWDs2DZz2gzcaz0zhxnInJcHAmdhg_7Wm6l7fYru_7xGVAj3U6w3ER24g/exec", {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+
+        form.reset();
+        detalhesField.style.display = "none";
+        success.style.display = 'block';
+        submitButton.disabled = false;
+        submitButton.innerText = "Enviar";
+
+        setTimeout(() => { success.style.display = 'none'; }, 3000);
+      } catch (err) {
+        alert("Erro ao enviar. Tente novamente.");
+        console.error(err);
+        submitButton.disabled = false;
+        submitButton.innerText = "Enviar";
+      }
+    });
+  </script>
+</body>
+</html>
