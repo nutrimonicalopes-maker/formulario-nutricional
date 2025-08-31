@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -28,11 +26,6 @@
       box-shadow: 0 12px 28px rgba(0,0,0,.25);
       overflow: hidden;
     }
-    .card-header {
-      background:#ffffff; padding: 24px 24px 8px; border-bottom: 1px solid #eef2f7;
-    }
-    .card-header h1 { margin:0; color: var(--brand); font-size: 24px; }
-    .card-header p { margin:6px 0 0; color: var(--muted); }
     .card-body { padding: 24px; }
     h2.section-title {
       margin: 28px 0 12px; color: var(--brand); font-size: 20px;
@@ -53,16 +46,17 @@
     }
     .divider { height: 1px; background: #eef2f7; margin: 20px 0; }
     .actions {
-      display: flex; justify-content: space-between; align-items: center; margin-top: 8px;
+      display: flex; justify-content: flex-end; align-items: center; margin-top: 8px;
     }
     button {
       background: var(--brand); color: #fff; border: none;
       border-radius: 10px; padding: 12px 18px; font-size: 16px; cursor: pointer;
+      min-width: 200px;
     }
     .success {
       display: none; margin-top: 16px; padding: 12px;
       border: 1px solid #c7f9cc; color: #065f46;
-      background: #ecfdf5; border-radius: 10px;
+      background: #ecfdf5; border-radius: 10px; text-align: center;
     }
   </style>
 </head>
@@ -72,9 +66,10 @@
   </div>
   <div class="container">
     <div class="card">
-            <div class="card-body">
+      <div class="card-body">
         <form id="clinicoForm">
           <h2 class="section-title">3. Dados Clínicos</h2>
+
           <div class="field">
             <label>Apresenta algum dos sintomas a seguir?</label>
             <div class="checkboxes">
@@ -93,7 +88,7 @@
               <label class="check"><input type="checkbox" name="sintomas" value="Ansiedade"> Ansiedade</label>
             </div>
           </div>
-<br>
+
           <div class="field">
             <label>Realiza ou já realizou tratamento de</label>
             <div class="checkboxes">
@@ -102,13 +97,12 @@
               <label class="check"><input type="checkbox" name="tratamento" value="Colesterol"> Colesterol</label>
               <label class="check"><input type="checkbox" name="tratamento" value="Câncer"> Câncer</label>
             </div>
-<br>
             <div class="field">
               <label for="tratamento_outros">Outros</label>
               <input id="tratamento_outros" name="tratamento_outros" type="text" />
             </div>
           </div>
-<br>
+
           <div class="grid-1">
             <div class="field">
               <label for="medicacao">Faz uso de medicação contínua?</label>
@@ -128,10 +122,9 @@
 
           <div class="divider"></div>
           <div class="actions">
-            <button type="submit">Enviar</button>
-            <button type="button" onclick="window.location.href='historico_familiar_completo.html'">Próxima Seção</button>
+            <button type="button" id="nextBtn">Próxima - Histórico Familiar</button>
           </div>
-          <div id="successClinico" class="success">Dados clínicos enviados com sucesso. Pode seguir para a próxima etapa.</div>
+          <div id="successClinico" class="success">Dados enviados com sucesso!</div>
         </form>
       </div>
     </div>
@@ -139,10 +132,12 @@
 
   <script>
     const form = document.getElementById('clinicoForm');
+    const nextBtn = document.getElementById('nextBtn');
     const success = document.getElementById('successClinico');
 
-    form.addEventListener('submit', async function(e) {
-      e.preventDefault();
+    nextBtn.addEventListener('click', async function () {
+      nextBtn.disabled = true;
+      nextBtn.textContent = "Enviando...";
 
       const formData = new FormData(form);
       const data = {};
@@ -155,8 +150,6 @@
       });
 
       try {
-        form.reset();
-
         await fetch("https://script.google.com/macros/s/AKfycbys3KORhtubqk20zvbT08KuoEX3SRXGu5wdWRwEkatxwDZWt9awnZUqdKpKps8S0hz9cA/exec", {
           method: "POST",
           mode: "no-cors",
@@ -164,11 +157,17 @@
           body: JSON.stringify(data)
         });
 
+        form.reset();
         success.style.display = 'block';
-        setTimeout(() => { success.style.display = 'none'; }, 3000);
+
+        setTimeout(() => {
+          window.location.href = 'historico_familiar_completo.html';
+        }, 1000);
       } catch (err) {
         alert("Erro ao enviar. Tente novamente.");
         console.error(err);
+        nextBtn.disabled = false;
+        nextBtn.textContent = "Próxima - Histórico Familiar";
       }
     });
   </script>
